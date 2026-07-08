@@ -14,33 +14,20 @@
   <link href="{% static 'css/mdb.min.css' %}" rel="stylesheet">
   <link href="{% static 'css/style.min.css' %}" rel="stylesheet">
   <style type="text/css">
-    html,
-    body,
-    header,
     .carousel {
       height: 60vh;
+      min-height: 400px;
     }
-
+    .carousel .view {
+      height: 60vh;
+      min-height: 400px;
+    }
     @media (max-width: 740px) {
-
-      html,
-      body,
-      header,
-      .carousel {
-        height: 100vh;
+      .carousel, .carousel .view {
+        height: 100vw;
+        min-height: 300px;
       }
     }
-
-    @media (min-width: 800px) and (max-width: 850px) {
-
-      html,
-      body,
-      header,
-      .carousel {
-        height: 100vh;
-      }
-    }
-
   </style>
 </head>
 

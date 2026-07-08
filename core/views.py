@@ -350,6 +350,23 @@ class HomeView(ListView):
     paginate_by = 10
     template_name = "home.html"
 
+    def get_queryset(self):
+        queryset = Item.objects.order_by('-id')
+        category = self.request.GET.get('category', '')
+        search = self.request.GET.get('q', '')
+        if category:
+            queryset = queryset.filter(category=category)
+        if search:
+            queryset = queryset.filter(title__icontains=search)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['active_category'] = self.request.GET.get('category', '')
+        context['search_query'] = self.request.GET.get('q', '')
+        return context
+
+
 
 class OrderSummaryView(LoginRequiredMixin, View):
     def get(self, *args, **kwargs):
